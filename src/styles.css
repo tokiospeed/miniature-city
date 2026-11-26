@@ -1,0 +1,218 @@
+:root {
+  color: #3c3832;
+  background: #f5f1e7;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 42%, #f7f3ea 0%, #f5f1e7 48%, #e7dfd0 100%);
+}
+
+button, input { font: inherit; color: inherit; }
+
+.stage {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.city {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#world { --zoom: 1; }
+
+.city path,
+.city line,
+.city circle,
+.city ellipse,
+.city rect {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+#world .sf { stroke-width: calc(0.7 / var(--zoom)); }
+#world .s { stroke-width: calc(1.15 / var(--zoom)); }
+#world .sb { stroke-width: calc(1.7 / var(--zoom)); }
+
+[data-part] { opacity: 0; }
+
+[data-part="wire"] path {
+  fill: none;
+  stroke: #3c3832;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  stroke-width: calc(1.2 / var(--zoom));
+  opacity: 0.7;
+}
+
+[data-tree] [data-grow] { opacity: 0; }
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+
+.grain svg { width: 100%; height: 100%; }
+
+.plate {
+  position: fixed;
+  inset: 16px;
+  border: 1px solid rgba(60, 56, 50, 0.16);
+  box-shadow: inset 0 0 0 5px rgba(245, 241, 231, 0.35);
+  pointer-events: none;
+}
+
+.title {
+  position: fixed;
+  top: 32px;
+  left: 36px;
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.phase {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 7px;
+  background: rgba(245, 241, 231, 0.78);
+  border: 1px solid rgba(60, 56, 50, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.icon, .speeds button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon svg { width: 15px; height: 15px; fill: currentColor; }
+
+.icon:hover, .speeds button:hover { background: rgba(60, 56, 50, 0.06); }
+
+.seek-wrap {
+  position: relative;
+  width: min(340px, 36vw);
+  height: 22px;
+  display: grid;
+  align-items: center;
+}
+
+.seek-wrap input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 22px;
+}
+
+.seek-wrap input::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3c3832;
+  border: 0;
+}
+
+.seek-wrap input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3c3832;
+  border: 0;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(60, 56, 50, 0.22);
+}
+
+#progress-fill {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: #3c3832;
+}
+
+.speeds { display: flex; gap: 0; }
+
+.speeds button {
+  width: auto;
+  min-width: 32px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+.speeds button.on {
+  opacity: 1;
+  background: rgba(60, 56, 50, 0.08);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 720px) {
+  .phase { font-size: 18px; }
+  .title { top: 24px; left: 24px; }
+  .seek-wrap { width: 28vw; }
+  .plate { inset: 10px; }
+}
